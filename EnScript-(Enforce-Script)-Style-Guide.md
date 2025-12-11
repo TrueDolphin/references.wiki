@@ -145,7 +145,8 @@ recommend using `if (g_Game.GetWaterDepth(vectorpos) <= 0)` for checking if vect
 vector GetSurfacePosition(float x, float z)
 {
 	return Vector(x, g_Game.SurfaceY(x, z), z);
-}```
+}
+```
 
 
 **Important Note:** There is overhead from calling native methods from script. For simple operations, custom script methods may actually be faster. This is why `proto native CGame GetGame()` was replaced with `DayZGame GetGame() { return g_Game; }` - the script version is faster for simple global access.
