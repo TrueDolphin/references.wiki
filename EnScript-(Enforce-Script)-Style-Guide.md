@@ -136,7 +136,17 @@ vector GetCustomPosition()
 }
 ```
 
-**Specific use note:** If at all possible, avoid using GetObjectsAtPosition and GetObjectsAtPosition3D as much as possible. static arrays on the class you're looking for, triggers, or the GetScene methods are all much better options available. 
+**Specific use note 1:** If at all possible, avoid using GetObjectsAtPosition and GetObjectsAtPosition3D as much as possible. static arrays on the class you're looking for, triggers, or the GetScene methods are all much better options available. 
+
+**Specific use note 2:** If at all possible, avoid `g_Game.SurfaceIsPond()`, `SurfaceIsSea()` or `SurfaceRoadY` as much as possible. they're remarkably slow for their intended purpose.
+
+recommend using `if (g_Game.GetWaterDepth(vectorpos) <= 0)` for checking if vector is in water, and something similar to the following for surface y calculating.
+```cs
+vector GetSurfacePosition(float x, float z)
+{
+	return Vector(x, g_Game.SurfaceY(x, z), z);
+}```
+
 
 **Important Note:** There is overhead from calling native methods from script. For simple operations, custom script methods may actually be faster. This is why `proto native CGame GetGame()` was replaced with `DayZGame GetGame() { return g_Game; }` - the script version is faster for simple global access.
 
@@ -398,7 +408,7 @@ class Example
 Use `ClassName.Cast()` for safe casting:
 
 ```cs
-PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+PlayerBase player = PlayerBase.Cast(g_Game.GetPlayer());
 ItemBase itemBs = ItemBase.Cast(primary);
 ```
 
@@ -407,13 +417,13 @@ ItemBase itemBs = ItemBase.Cast(primary);
 ```cs
 // Using Class.CastTo (inline check)
 PlayerBase player;
-if (Class.CastTo(player, GetGame().GetPlayer()))
+if (Class.CastTo(player, g_Game.GetPlayer()))
 {
 	// player is valid, use it
 }
 
 // Using ClassName.Cast (separate check)
-PlayerBase player = PlayerBase.Cast(GetGame().GetPlayer());
+PlayerBase player = PlayerBase.Cast(g_Game.GetPlayer());
 if (player)
 {
 	// player is valid, use it
@@ -1332,7 +1342,7 @@ else
 
 ### Client/Server Checks
 
-**⚠️ CRITICAL: GetGame() Behavior During Load**
+**⚠️ CRITICAL: g_Game Behavior During Load**
 
 The `IsClient()` and `IsServer()` methods behave unexpectedly during game load:
 
@@ -1341,16 +1351,16 @@ The `IsClient()` and `IsServer()` methods behave unexpectedly during game load:
 if (GetGame().IsClient())
 
 // ✅ CORRECT - Reliable client check
-if (!GetGame().IsDedicatedServer())
+if (!g_Game.IsDedicatedServer())
 
 // ❌ WRONG - Returns true on client during load
 if (GetGame().IsServer())
 
 // ✅ CORRECT - Reliable server check (dedicated only)
-if (GetGame().IsDedicatedServer())
+if (g_Game.IsDedicatedServer())
 
 // ✅ CORRECT - Server check including offline/singleplayer
-if (GetGame().IsServer() && !GetGame().IsMultiplayer())
+if (g_Game.IsServer() && !g_Game.IsMultiplayer())
 ```
 
 **Rule:** Use `IsDedicatedServer()` for reliable client/server detection, especially in initialization code.
