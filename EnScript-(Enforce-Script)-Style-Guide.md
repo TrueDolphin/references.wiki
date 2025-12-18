@@ -275,10 +275,10 @@ class ClassName : ParentClass
 	}
         
         // Deconstructor
-        void~Classname()
-        {
-               //Object deletion
-        }
+	void ClassName()
+	{
+		// Object deletion
+	}
 	
 	// Methods
 	void MethodName()
