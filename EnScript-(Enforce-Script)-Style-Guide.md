@@ -273,6 +273,12 @@ class ClassName : ParentClass
 	{
 		// Initialization
 	}
+        
+        // Deconstructor
+        void~Classname()
+        {
+               //Object deletion
+        }
 	
 	// Methods
 	void MethodName()
