@@ -275,7 +275,7 @@ class ClassName : ParentClass
 	}
         
         // Deconstructor
-	void ClassName()
+	void~ClassName()
 	{
 		// Object deletion
 	}
